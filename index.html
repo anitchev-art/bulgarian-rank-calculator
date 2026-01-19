@@ -3,67 +3,120 @@
 <head>
 <meta charset="UTF-8">
 <title>Български ранг калкулатор</title>
+
 <style>
     body {
-        font-family: Arial, sans-serif;
-        max-width: 600px;
-        margin: 40px auto;
-        padding: 20px;
-        background: #f0f0f0;
-        border-radius: 12px;
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 1.2s ease;
     }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(12px);
+        padding: 30px;
+        border-radius: 20px;
+        width: 420px;
+        color: white;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        animation: slideUp 1s ease;
+    }
+
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(40px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
     h1 {
         text-align: center;
-        color: #222;
+        margin-bottom: 20px;
+        font-weight: 300;
+        letter-spacing: 1px;
     }
+
     label {
         font-size: 1.1em;
         font-weight: bold;
     }
+
     input[type="date"] {
         width: 100%;
-        padding: 10px;
-        margin: 12px 0;
+        padding: 12px;
+        margin: 12px 0 20px 0;
         font-size: 1em;
+        border-radius: 10px;
+        border: none;
+        outline: none;
+        background: rgba(255,255,255,0.8);
+        transition: 0.3s;
     }
+
+    input[type="date"]:focus {
+        background: white;
+        box-shadow: 0 0 10px rgba(255,255,255,0.6);
+    }
+
     button {
         width: 100%;
-        padding: 12px;
+        padding: 14px;
         font-size: 1.1em;
-        background: #0078d4;
+        background: #00c6ff;
+        background: linear-gradient(135deg, #00c6ff, #0072ff);
         color: white;
         border: none;
-        border-radius: 8px;
+        border-radius: 12px;
         cursor: pointer;
+        transition: 0.3s;
+        font-weight: bold;
+        letter-spacing: 0.5px;
     }
+
     button:hover {
-        background: #005fa3;
+        transform: scale(1.03);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     }
+
     #result, #share {
         margin-top: 20px;
         padding: 15px;
-        background: white;
-        border-radius: 8px;
-        font-size: 1.2em;
+        background: rgba(255,255,255,0.2);
+        border-radius: 12px;
+        font-size: 1.1em;
         text-align: center;
+        animation: fadeIn 0.8s ease;
     }
+
     #share {
-        font-size: 1em;
+        font-size: 0.9em;
         word-break: break-all;
     }
 </style>
 </head>
+
 <body>
 
-<h1>Български ранг калкулатор</h1>
+<div class="card">
+    <h1>Български ранг калкулатор</h1>
 
-<label for="dob">Въведи дата на раждане:</label>
-<input type="date" id="dob">
+    <label for="dob">Въведи дата на раждане:</label>
+    <input type="date" id="dob">
 
-<button onclick="calculateRank()">Изчисли моя ранг</button>
+    <button onclick="calculateRank()">Изчисли моя ранг</button>
 
-<div id="result"></div>
-<div id="share"></div>
+    <div id="result"></div>
+    <div id="share"></div>
+</div>
 
 <script>
 function calculateRank() {
@@ -75,13 +128,8 @@ function calculateRank() {
 
     const dob = new Date(dobInput);
 
-    // Най-възрастният жив българин: 2 май 1917
     const oldest = new Date("1917-05-02");
-
-    // Най-младият: днешна дата (можеш да смениш)
     const today = new Date("2026-01-19");
-
-    // Реално население на България (НСИ 2024)
     const population = 6437360;
 
     const daysFromOldestToYou = (dob - oldest) / (1000 * 60 * 60 * 24);
@@ -97,7 +145,6 @@ function calculateRank() {
         population.toLocaleString("bg-BG") +
         ".";
 
-    // Генериране на споделящ линк
     const url = new URL(window.location.href);
     url.searchParams.set("dob", dobInput);
 
@@ -105,7 +152,6 @@ function calculateRank() {
         "Сподели този линк:<br><small>" + url.toString() + "</small>";
 }
 
-// Ако URL съдържа ?dob=...
 window.onload = function() {
     const params = new URLSearchParams(window.location.search);
     if (params.has("dob")) {

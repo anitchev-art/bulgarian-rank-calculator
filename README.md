@@ -1,0 +1,1 @@
+# bulgarian-rank-calculator
